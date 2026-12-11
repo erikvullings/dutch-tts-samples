@@ -87,6 +87,8 @@ speakers are not documented. The output was saved unmodified.
 The files in `samples/phonon/` were generated with Gradium's
 [Phonon 40M Dutch](https://huggingface.co/gradium/phonon-40m-nl), whose weights and built-in
 voice are licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
+The Eva voice embedding is from [Gradium's Phonon voices catalogue](https://huggingface.co/gradium/phonon-voices),
+licensed under [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0).
 The model card does not specify separate terms for generated audio. These samples are
 excluded from this repository's CC BY grant and shared for non-commercial comparison only;
 do not assume commercial reuse is permitted.

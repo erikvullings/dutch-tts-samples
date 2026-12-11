@@ -1,6 +1,6 @@
 # Phonon 40M Dutch (non-commercial)
 
-Gradium Phonon 40M Dutch, Q8 on CPU, using its built-in voice. **Non-commercial comparison only; not covered by the CC BY grant.**
+Gradium Phonon 40M Dutch, Q8 on CPU: `phonon` uses the built-in voice; `phonon-eva` uses Gradium's Dutch female Eva voice. **Non-commercial comparison only; not covered by the CC BY grant.**
 
 **[▶ Play these samples in your browser](https://erikvullings.github.io/dutch-tts-samples/#phonon)**
 
@@ -8,6 +8,9 @@ GitHub cannot play audio in its file view. Use the player page above, or click a
 
 | File | Text |
 | --- | --- |
+| [phonon-eva-nl-long-normalized.wav](https://erikvullings.github.io/dutch-tts-samples/samples/phonon/phonon-eva-nl-long-normalized.wav) | Goedemorgen, ik heb uw afspraak voor donderdag om half tien bevestigd. Het adres is Stationsstraat vierentwintig in Utrecht. Laat het gerust weten als u liever een ander tijdstip kiest; dan bekijken we samen de mogelijkheden. |
+| [phonon-eva-nl-long.wav](https://erikvullings.github.io/dutch-tts-samples/samples/phonon/phonon-eva-nl-long.wav) | Goedemorgen, ik heb uw afspraak voor donderdag om half tien bevestigd. Het adres is Stationsstraat 24 in Utrecht. Laat het gerust weten als u liever een ander tijdstip kiest; dan bekijken we samen de mogelijkheden. |
+| [phonon-eva-nl-short.wav](https://erikvullings.github.io/dutch-tts-samples/samples/phonon/phonon-eva-nl-short.wav) | Goedemorgen, uw afspraak is morgen om half tien. |
 | [phonon-nl-long-normalized.wav](https://erikvullings.github.io/dutch-tts-samples/samples/phonon/phonon-nl-long-normalized.wav) | Goedemorgen, ik heb uw afspraak voor donderdag om half tien bevestigd. Het adres is Stationsstraat vierentwintig in Utrecht. Laat het gerust weten als u liever een ander tijdstip kiest; dan bekijken we samen de mogelijkheden. |
 | [phonon-nl-long.wav](https://erikvullings.github.io/dutch-tts-samples/samples/phonon/phonon-nl-long.wav) | Goedemorgen, ik heb uw afspraak voor donderdag om half tien bevestigd. Het adres is Stationsstraat 24 in Utrecht. Laat het gerust weten als u liever een ander tijdstip kiest; dan bekijken we samen de mogelijkheden. |
 | [phonon-nl-short.wav](https://erikvullings.github.io/dutch-tts-samples/samples/phonon/phonon-nl-short.wav) | Goedemorgen, uw afspraak is morgen om half tien. |

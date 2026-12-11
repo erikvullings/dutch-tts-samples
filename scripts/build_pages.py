@@ -15,9 +15,13 @@ ORDER = ["nl-short", "nl-long", "nl-long-normalized", "en-short", "en-long"]
 
 # folder -> (title, anchor, description)
 COLLECTIONS = {
+    "samples/phonon": ("Phonon 40M Dutch (non-commercial)", "phonon",
+        "Gradium Phonon 40M Dutch, Q8 on CPU, using its built-in voice. "
+        "**Non-commercial comparison only; not covered by the CC BY grant.**"),
     "samples/pocket": ("Pocket TTS", "pocket",
         "Kyutai Pocket TTS via pockettts.cpp (Q8 GGUF, Metal). `pocket-*` clones the Ronnie/Kristin "
-        "references, `pocket-female-*` the female references. Streams."),
+        "references, `pocket-female-*` the female references. `pocket-audio8-air-*` and "
+        "`pocket-voxcpm2-*` use synthetic Dutch samples from those engines as references. Streams."),
     "samples/piper": ("Piper", "piper",
         "Piper with espeak-ng. `piper-*`: nl_NL Ronnie (male), en_US Kristin (female). "
         "`piper-female-*`: nl_NL-mls-medium speaker 12500 (id 10), en_US LJ Speech."),
@@ -159,7 +163,7 @@ h2 a {{ text-decoration: none; color: #bbb; font-size: .8em; }}
 <h1>Dutch TTS samples</h1>
 <p class="note"><strong>All audio is AI-generated.</strong> No real person's voice was cloned. These are listening
 samples, not benchmarks. Licences, attribution and setup: see the <a href="{REPO}">repository README</a>.
-VibeVoice samples are a research reference only.</p>
+VibeVoice samples are a research reference only; Phonon samples are a non-commercial comparison.</p>
 <h2>Prompts</h2>
 <table>{prompts}</table>
 <h2>Collections</h2>
@@ -181,8 +185,12 @@ def build_readme(folder, title, anchor, desc):
         _, prompt = split(f.stem)
         url = f"{PAGES}/{f.relative_to(ROOT).as_posix()}"
         lines.append(f"| [{f.name}]({url}) | {text_for(prompt)} |")
-    lines += ["", "All audio is AI-generated. See [SAMPLES-LICENSE.md]"
-              f"({'../' * len(Path(folder).parts)}SAMPLES-LICENSE.md) for licence and attribution.", ""]
+    license_note = ("All audio is AI-generated. Phonon samples are a non-commercial comparison, "
+                    "not covered by the repository's CC BY grant. See [SAMPLES-LICENSE.md]"
+                    if folder == "samples/phonon" else
+                    "All audio is AI-generated. See [SAMPLES-LICENSE.md]")
+    lines += ["", license_note
+              + f"({'../' * len(Path(folder).parts)}SAMPLES-LICENSE.md) for licence and attribution.", ""]
     sample_dir = ROOT / folder
     sample_dir.mkdir(parents=True, exist_ok=True)
     (sample_dir / "README.md").write_text("\n".join(lines))

@@ -1,6 +1,7 @@
 # Audio licence and attribution
 
-The audio in `samples/` and `references/` is **AI-generated**. Except for `samples/vibevoice/` (see below), it is released under the
+The audio in `samples/` and `references/` is **AI-generated**. Except for `samples/vibevoice/`
+and `samples/phonon/` (see below), it is released under the
 [Creative Commons Attribution 4.0 International licence (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/),
 to the extent the generating models allow, and subject to the output terms below.
 Attribute it as: "Dutch TTS samples, Erik Vullings (github.com/erikvullings/dutch-tts-samples), CC BY 4.0",
@@ -15,6 +16,7 @@ Do not present these files as recordings of a real person.
 | `piper-nl-*`, `references/piper-nl-reference.wav`, `pocket-nl-*`, `pocket-en-*`, `audio8-*` | Piper `nl_NL-ronnie-medium` (NabuCasa voice dataset), `en_US-kristin-medium` (LibriVox) | CC0 / public domain |
 | `piper-female-en-*`, `references/piper-female-en-reference.wav`, `kugelaudio-en-*`, `fish-drama3-en-*` | Piper `en_US-ljspeech-medium` (LJ Speech) | Public domain |
 | `piper-female-nl-*`, `piper/nl_NL-mls-medium-speakers/*`, `references/piper-female-nl-reference.wav`, and every sample cloned from that reference (`pocket-female-nl-*`, `omnivoice-nl-*`, `parkiet-*`, `chatterbox-nl-*`, `kugelaudio-nl-*`, `fish-drama3-nl-*`) | Piper `nl_NL-mls-medium`, trained on Multilingual LibriSpeech | **Attribution required:** "Multilingual LibriSpeech (MLS)", V. Pratap et al., 2020, [OpenSLR 94](https://www.openslr.org/94/), CC BY 4.0; source recordings from [LibriVox](https://librivox.org/) |
+| `pocket-audio8-air-nl-*`, `pocket-voxcpm2-nl-*` | Synthetic `nl-short` samples from Audio8 Realistic Air and VoxCPM2, generated without a reference recording | Both generating models are Apache-2.0; Pocket TTS output terms below also apply |
 
 ## Output terms of the generating models
 
@@ -79,3 +81,12 @@ whose model card limits use to research. They are **not** licensed under CC BY 4
 shared only as a research reference for listening comparisons, and must not be used in
 products or real-world applications. They use the upstream demo voice presets, whose source
 speakers are not documented. The output was saved unmodified.
+
+## Excluded from the CC BY grant: Phonon
+
+The files in `samples/phonon/` were generated with Gradium's
+[Phonon 40M Dutch](https://huggingface.co/gradium/phonon-40m-nl), whose weights and built-in
+voice are licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
+The model card does not specify separate terms for generated audio. These samples are
+excluded from this repository's CC BY grant and shared for non-commercial comparison only;
+do not assume commercial reuse is permitted.

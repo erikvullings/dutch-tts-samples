@@ -8,18 +8,27 @@ import ptts
 
 from common import MODELS, OUTPUT, WARMUP, Measure, prompts, save_results, write_wav
 
+VOICES = {
+    "ingrid": "TMGTBijOEMQhDd6x",
+    "eva": "xHb5UQPRvbzBPuhX",
+    "annemiek": "lrAO0rYsFwoBIdpH",
+    "thijs": "VsPYagmioRP34WvJ",
+    "rutger": "7PHhi7FbtTtc6KqE",
+    "maarten": "bdMubAaVnuVJ9YoF",
+}
+
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--prompts", nargs="*")
-    parser.add_argument("--voice", choices=["default", "eva"], default="default")
+    parser.add_argument("--voice", choices=["default", *VOICES], default="default")
     args = parser.parse_args()
 
     ptts.set_num_threads(4)
     model = ptts.TTS(str(MODELS / "phonon"), lang="nl", device="cpu", quant="q8",
                      temperature=0.3, seed=42)
-    if args.voice == "eva":
-        model.add_voice("eva", MODELS / "phonon" / "voices" / "xHb5UQPRvbzBPuhX.safetensors")
+    if args.voice != "default":
+        model.add_voice(args.voice, MODELS / "phonon" / "voices" / f"{VOICES[args.voice]}.safetensors")
     prefix = "phonon" if args.voice == "default" else f"phonon-{args.voice}"
     jobs = [("nl-warmup", WARMUP["nl"])]
     jobs += [(name, text) for name, text in prompts(args.prompts) if name.startswith("nl-")]

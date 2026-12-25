@@ -16,8 +16,8 @@ ORDER = ["nl-short", "nl-long", "nl-long-normalized", "en-short", "en-long"]
 # folder -> (title, anchor, description)
 COLLECTIONS = {
     "samples/phonon": ("Phonon 40M Dutch (non-commercial)", "phonon",
-        "Gradium Phonon 40M Dutch, Q8 on CPU: `phonon` uses the built-in voice; "
-        "`phonon-eva` uses Gradium's Dutch female Eva voice. "
+        "Gradium Phonon 40M Dutch, Q8 on CPU: `phonon` uses the built-in voice. "
+        "Catalogue voices: Ingrid, Eva and Annemiek (female); Thijs, Rutger and Maarten (male). "
         "**Non-commercial comparison only; not covered by the CC BY grant.**"),
     "samples/pocket": ("Pocket TTS", "pocket",
         "Kyutai Pocket TTS via pockettts.cpp (Q8 GGUF, Metal). `pocket-*` clones the Ronnie/Kristin "

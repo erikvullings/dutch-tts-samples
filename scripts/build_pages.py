@@ -40,7 +40,10 @@ COLLECTIONS = {
     "samples/higgs-tts3": ("Higgs TTS 3 (MLX 6-bit)", "higgs-tts3",
         "Boson AI Higgs TTS 3 using a community MLX 6-bit conversion. Research/non-commercial use only. Built with Higgs TTS 3 licensed from Boson AI USA, Inc."),
     "samples/voxcpm2": ("VoxCPM2 (MLX 4-bit)", "voxcpm2",
-        "OpenBMB VoxCPM2, using the MLX 4-bit conversion and its natural-language voice design."),
+        "OpenBMB VoxCPM2, using the MLX 4-bit conversion and natural-language voice design. "
+        "The original `voxcpm2` row and five additional female and male designs are synthetic, "
+        "not named presets; the labels describe the intended voices. Whisper sometimes heard "
+        "'je' for 'uw'; these new designs have not been independently auditioned."),
     "samples/fish-s2-pro": ("Fish Audio S2 Pro (MLX 8-bit)", "fish-s2-pro",
         "Fish Audio S2 Pro using the MLX 8-bit conversion. Research/non-commercial use only. Built with Fish Audio."),
     "samples/supertonic3": ("Supertonic 3", "supertonic3",

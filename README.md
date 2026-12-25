@@ -51,7 +51,7 @@ Every engine uses the same prompts (`scripts/common.py`):
 | [`samples/lfm3-audio`](samples/lfm3-audio) | [LFM3-Audio-2B](https://huggingface.co/LiquidAI/LFM3-Audio-2B) ([4-bit MLX](https://huggingface.co/LiquidAI/LFM3-Audio-2B-MLX-4bit), MLX-VLM) | Dutch and American English female voice | No |
 | [`samples/audio8-realistic-air`](samples/audio8-realistic-air) | [Audio8 TTS Realistic Air](https://huggingface.co/Edge0/Audio8-TTS-Realistic-Air) (community [8-bit MLX](https://huggingface.co/groxaxo/Audio8-TTS-Realistic-Air-MLX8-Selective)) | Built-in voice, Dutch and English | No |
 | [`samples/higgs-tts3`](samples/higgs-tts3) | [Higgs TTS 3](https://huggingface.co/bosonai/higgs-tts-3-4b) (community [6-bit MLX](https://huggingface.co/whitelabel/mlx-q6-higgs-tts-3-4b)) | Built-in voice, Dutch and English | No |
-| [`samples/voxcpm2`](samples/voxcpm2) | [VoxCPM2](https://huggingface.co/openbmb/VoxCPM2) (community [4-bit MLX](https://huggingface.co/mlx-community/VoxCPM2-4bit)) | Female voice design, Dutch and English | Yes |
+| [`samples/voxcpm2`](samples/voxcpm2) | [VoxCPM2](https://huggingface.co/openbmb/VoxCPM2) (community [4-bit MLX](https://huggingface.co/mlx-community/VoxCPM2-4bit)) | Original female design plus five additional Dutch voice designs | Yes |
 | [`samples/fish-s2-pro`](samples/fish-s2-pro) | [Fish Audio S2 Pro](https://huggingface.co/fishaudio/s2-pro) (community [8-bit MLX](https://huggingface.co/mlx-community/fish-audio-s2-pro-8bit)) | Built-in voice, Dutch and English | Yes |
 | [`samples/supertonic3`](samples/supertonic3) | [Supertonic 3](https://huggingface.co/Supertone/supertonic-3), ONNX Runtime | Preset F1, Dutch and English | No |
 | [`samples/parkiet`](samples/parkiet) | [Parkiet](https://huggingface.co/pevers/parkiet) (Dutch Dia, MPS) | Clones the Dutch female reference | No, slow |
@@ -324,6 +324,15 @@ hf download Supertone/supertonic-3 --revision 3cadd1ee6394adea1bd021217a0e650ede
 
 `--engine` can be repeated to select a subset; `--prompts` accepts the canonical prompt names.
 Each model's exact revision and generation settings are recorded in `scripts/dutch_tts_trending.py`.
+
+To regenerate the five additional VoxCPM2 Dutch voice designs using the same runtime and
+checkpoint, run `.venv-trending/bin/python scripts/voxcpm2_voices.py`. The script records the
+voice descriptions, seeds and settings; `--voice` selects a particular design. It generates
+each long sample from a description and uses that synthetic sample as the reference for the
+short and normalized samples. The labels describe the intended voices, not fixed presets;
+voice similarity and adherence to the descriptions can vary.
+Whisper `small` transcriptions sometimes rendered "uw" as "je" and "Stationsstraat" as
+"Stationstraat"; the samples have not been independently auditioned.
 
 ### Parkiet (MPS)
 

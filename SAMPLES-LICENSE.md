@@ -14,8 +14,8 @@ Do not present these files as recordings of a real person.
 | Files | Source | Licence / attribution |
 | --- | --- | --- |
 | `piper-nl-*`, `references/piper-nl-reference.wav`, `pocket-nl-*`, `pocket-en-*`, `audio8-*` | Piper `nl_NL-ronnie-medium` (NabuCasa voice dataset), `en_US-kristin-medium` (LibriVox) | CC0 / public domain |
-| `piper-female-en-*`, `references/piper-female-en-reference.wav`, `kugelaudio-en-*`, `fish-drama3-en-*` | Piper `en_US-ljspeech-medium` (LJ Speech) | Public domain |
-| `piper-female-nl-*`, `piper/nl_NL-mls-medium-speakers/*`, `references/piper-female-nl-reference.wav`, and every sample cloned from that reference (`pocket-female-nl-*`, `omnivoice-nl-*`, `parkiet-*`, `chatterbox-nl-*`, `kugelaudio-nl-*`, `fish-drama3-nl-*`) | Piper `nl_NL-mls-medium`, trained on Multilingual LibriSpeech | **Attribution required:** "Multilingual LibriSpeech (MLS)", V. Pratap et al., 2020, [OpenSLR 94](https://www.openslr.org/94/), CC BY 4.0; source recordings from [LibriVox](https://librivox.org/) |
+| `piper-female-en-*`, `references/piper-female-en-reference.wav`, `kugelaudio-en-*`, `fish-drama3-en-*`, `zonos3-mini-en-*`, `zonos3-small-en-*` | Piper `en_US-ljspeech-medium` (LJ Speech) | Public domain |
+| `piper-female-nl-*`, `piper/nl_NL-mls-medium-speakers/*`, `references/piper-female-nl-reference.wav`, and every sample cloned from that reference (`pocket-female-nl-*`, `omnivoice-nl-*`, `parkiet-*`, `chatterbox-nl-*`, `kugelaudio-nl-*`, `fish-drama3-nl-*`, `zonos3-mini-nl-*`, `zonos3-small-nl-*`) | Piper `nl_NL-mls-medium`, trained on Multilingual LibriSpeech | **Attribution required:** "Multilingual LibriSpeech (MLS)", V. Pratap et al., 2020, [OpenSLR 94](https://www.openslr.org/94/), CC BY 4.0; source recordings from [LibriVox](https://librivox.org/) |
 | `pocket-audio8-air-nl-*`, `pocket-voxcpm2-nl-*` | Synthetic `nl-short` samples from Audio8 Realistic Air and VoxCPM2, generated without a reference recording | Both generating models are Apache-2.0; Pocket TTS output terms below also apply |
 
 ## Output terms of the generating models
@@ -60,6 +60,13 @@ Do not present these files as recordings of a real person.
   [Fish Audio Research License](https://huggingface.co/fishaudio/s2-pro/blob/main/LICENSE.md).
   Research and non-commercial use only; commercial use requires a separate license. Outputs may not
   be used to create or improve foundational generative AI models. Attribution: "Built with Fish Audio."
+- **ZONOS3-Mini** ([Zyphra model](https://huggingface.co/Zyphra/ZONOS3-Mini)) and
+  **ZONOS3-Small** ([Zyphra model](https://huggingface.co/Zyphra/ZONOS3-Small)):
+  weights released under [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0)
+  ([Small license text](https://huggingface.co/Zyphra/ZONOS3-Small/blob/main/LICENSE)).
+  Model cards do not state separate output terms. The clips were generated through Zyphra's
+  official public Hugging Face Spaces and are disclosed as hosted, AI-generated synthetic voice
+  samples. The MLS attribution above applies to the Dutch Piper-derived clips.
 - **Supertonic 3** ([Supertone/supertonic-3](https://huggingface.co/Supertone/supertonic-3)):
   [OpenRAIL-M License](https://huggingface.co/Supertone/supertonic-3/blob/main/LICENSE), which grants
   use subject to its restrictions, including non-consensual impersonation and deceptive content;

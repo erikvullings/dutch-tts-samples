@@ -48,6 +48,14 @@ COLLECTIONS = {
         "Fish Audio S2 Pro using the MLX 8-bit conversion. Research/non-commercial use only. Built with Fish Audio."),
     "samples/supertonic3": ("Supertonic 3", "supertonic3",
         "Supertone Supertonic 3 (ONNX Runtime), using preset voice F1 for Dutch and English."),
+    "samples/zonos3-mini": ("ZONOS3-Mini (hosted)", "zonos3-mini",
+        "Zyphra ZONOS3-Mini via the official Hugging Face ZeroGPU Space (keep2_plain decoder, seed 42). "
+        "Clones the synthetic female Piper reference. Mini normalizes text automatically: the two Dutch long WAVs "
+        "are byte-identical in the initial batch (see the main README for provenance)."),
+    "samples/zonos3-small": ("ZONOS3-Small (hosted)", "zonos3-small",
+        "Zyphra ZONOS3-Small (61B total, 3.9B active) via the official Hugging Face ZeroGPU Space "
+        "(NVFP4 experts, seed 42), cloning the synthetic female Piper reference. "
+        "The initial batch contains the Dutch short prompt (see the main README for quota and provenance)."),
     "samples/parkiet": ("Parkiet", "parkiet",
         "pevers/parkiet (Dutch Dia, MPS), cloning the Dutch female reference."),
     "samples/chatterbox": ("Chatterbox Multilingual V3", "chatterbox",
@@ -166,7 +174,7 @@ h2 a {{ text-decoration: none; color: #bbb; font-size: .8em; }}
 <body>
 <h1>Dutch TTS samples</h1>
 <p class="note"><strong>All audio is AI-generated.</strong> No real person's voice was cloned. These are listening
-samples, not benchmarks. Licences, attribution and setup: see the <a href="{REPO}">repository README</a>.
+samples, not benchmarks. The ZONOS3 samples use official hosted inference; other samples were generated locally. Licences, attribution and setup: see the <a href="{REPO}">repository README</a>.
 VibeVoice samples are a research reference only; Phonon samples are a non-commercial comparison.</p>
 <h2>Prompts</h2>
 <table>{prompts}</table>

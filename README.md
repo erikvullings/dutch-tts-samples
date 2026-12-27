@@ -236,7 +236,7 @@ quality has not been independently assessed.
 
 #### Official Dutch preset samples
 
-The `pocket-preset-daan` and `pocket-preset-alba` short samples use Kyutai's public six-layer
+The `pocket-preset-daan` and `pocket-preset-alba` samples use Kyutai's public six-layer
 Dutch non-cloning checkpoint and precomputed preset embeddings, not the GGUF runtime above.
 Daan is the Dutch default; Alba is based on an English-language recording, not a native Dutch
 preset. Both are based on recordings of real speakers. See [SAMPLES-LICENSE.md](SAMPLES-LICENSE.md)
@@ -252,11 +252,13 @@ hf download kyutai/pocket-tts-without-voice-cloning \
 .venv-pocket-presets/bin/python scripts/pocket_presets.py
 ```
 
-The script uses CPU, four threads, seed 0, temperature 0.3, one sampling step, no noise clamp
-and EOS threshold -4.0. Generated WAVs are written to `output/`; copy them to `samples/pocket/`
+The script uses CPU, four threads, seed 0 per prompt, temperature 0.3, one sampling step, no noise
+clamp and EOS threshold -4.0. Use `--prompts nl-long nl-long-normalized` to select the long prompts.
+Generated WAVs are written to `output/`; copy them to `samples/pocket/`
 to update the player. These examples used Python 3.12 and PyTorch 2.16.0.
-Whisper `small` transcribed both short samples without an obvious omission; they have not been
-independently auditioned.
+Whisper `small` transcribed both short and normalized long samples without an obvious omission.
+In the raw-number long samples it heard Daan's address incorrectly and omitted the number and
+city for Alba. This is an ASR spot check; the samples have not been independently auditioned.
 
 The client registers and encodes a reference once, then sends its voice name for every
 prompt. To reuse that same in-memory voice in another client run, keep the server running:

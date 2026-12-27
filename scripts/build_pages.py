@@ -24,7 +24,8 @@ COLLECTIONS = {
         "references, `pocket-female-*` the female references. `pocket-audio8-air-*` and "
         "`pocket-voxcpm2-*` use synthetic Dutch samples from those engines as references. "
         "`pocket-preset-daan` and `pocket-preset-alba` use the official Dutch non-cloning model "
-        "on CPU and precomputed embeddings; Alba is English-origin. Streams."),
+        "on CPU and precomputed embeddings; Alba is English-origin. Whisper heard address errors "
+        "in both raw-number long samples; it recognized the number and city in the normalized versions. Streams."),
     "samples/piper": ("Piper", "piper",
         "Piper with espeak-ng. `piper-*`: nl_NL Ronnie (male), en_US Kristin (female). "
         "`piper-female-*`: nl_NL-mls-medium speaker 12500 (id 10), en_US LJ Speech."),

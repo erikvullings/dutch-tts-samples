@@ -45,7 +45,9 @@ class PocketPresetsTest(unittest.TestCase):
             with patch.object(pocket_presets, "MODELS", root / "models"), \
                     patch.object(pocket_presets, "OUTPUT", root / "output"), \
                     patch.object(pocket_presets.TTSModel, "load_model", side_effect=load_model), \
-                    patch.object(pocket_presets, "write_wav") as write:
+                    patch.object(pocket_presets, "write_wav") as write, \
+                    patch.object(sys, "argv", ["pocket_presets.py", "--prompts",
+                                               "nl-long", "nl-long-normalized"]):
                 pocket_presets.main()
 
             self.assertFalse(model.has_voice_cloning)
@@ -54,10 +56,15 @@ class PocketPresetsTest(unittest.TestCase):
                 call(assets / "embeddings" / "alba.safetensors"),
             ])
             self.assertEqual(model.generate_audio.call_args_list, [
-                call("daan-state", pocket_presets.PROMPTS["nl-short"]),
-                call("alba-state", pocket_presets.PROMPTS["nl-short"]),
+                call("daan-state", pocket_presets.PROMPTS["nl-long"]),
+                call("daan-state", pocket_presets.PROMPTS["nl-long-normalized"]),
+                call("alba-state", pocket_presets.PROMPTS["nl-long"]),
+                call("alba-state", pocket_presets.PROMPTS["nl-long-normalized"]),
             ])
-            self.assertEqual(write.call_count, 2)
+            self.assertEqual([entry.args[0].name for entry in write.call_args_list], [
+                f"pocket-preset-{voice}-{prompt}.wav"
+                for voice in ("daan", "alba") for prompt in ("nl-long", "nl-long-normalized")
+            ])
 
 
 if __name__ == "__main__":

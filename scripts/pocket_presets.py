@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Generate the Dutch benchmark using Kyutai's non-cloning preset voices."""
 
+import argparse
 import tempfile
 from pathlib import Path
 
@@ -12,8 +13,14 @@ from pocket_tts.utils.config import CONFIGS_DIR
 
 from common import MODELS, OUTPUT, PROMPTS, write_wav
 
+PROMPT_NAMES = ("nl-short", "nl-long", "nl-long-normalized")
+
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--prompts", nargs="+", choices=PROMPT_NAMES, default=PROMPT_NAMES)
+    args = parser.parse_args()
+
     assets = MODELS / "pocket-presets" / "languages" / "dutch"
     config = yaml.safe_load((CONFIGS_DIR / "dutch.yaml").read_text())
     config["weights_path"] = str(assets / "model.safetensors")
@@ -28,12 +35,13 @@ def main():
     model.has_voice_cloning = False
     for voice in ("daan", "alba"):
         state = model.get_state_for_audio_prompt(assets / "embeddings" / f"{voice}.safetensors")
-        torch.manual_seed(0)
-        audio = model.generate_audio(state, PROMPTS["nl-short"]).detach().cpu().numpy()
-        pcm = np.clip(audio * 32767, -32768, 32767).astype("<i2").tobytes()
-        output = OUTPUT / f"pocket-preset-{voice}-nl-short.wav"
-        write_wav(output, pcm, model.sample_rate)
-        print(f"Wrote {output}", flush=True)
+        for prompt in args.prompts:
+            torch.manual_seed(0)
+            audio = model.generate_audio(state, PROMPTS[prompt]).detach().cpu().numpy()
+            pcm = np.clip(audio * 32767, -32768, 32767).astype("<i2").tobytes()
+            output = OUTPUT / f"pocket-preset-{voice}-{prompt}.wav"
+            write_wav(output, pcm, model.sample_rate)
+            print(f"Wrote {output}", flush=True)
 
 
 if __name__ == "__main__":

@@ -1,7 +1,7 @@
 # Dutch TTS samples
 
 Listen to and compare open text-to-speech (TTS) models speaking **Dutch** (and some English),
-all generated locally on an Apple Silicon Mac. Few Dutch samples are published for most TTS
+generated primarily locally on an Apple Silicon Mac, with explicitly labelled hosted exceptions. Few Dutch samples are published for most TTS
 models, so this repository collects one fixed set of prompts rendered by several engines,
 plus the scripts to reproduce them on your own machine.
 
@@ -53,6 +53,8 @@ Every engine uses the same prompts (`scripts/common.py`):
 | [`samples/voxcpm2`](samples/voxcpm2) | [VoxCPM2](https://huggingface.co/openbmb/VoxCPM2) (community [4-bit MLX](https://huggingface.co/mlx-community/VoxCPM2-4bit)) | Original female design plus five additional Dutch voice designs | Yes |
 | [`samples/fish-s2-pro`](samples/fish-s2-pro) | [Fish Audio S2 Pro](https://huggingface.co/fishaudio/s2-pro) (community [8-bit MLX](https://huggingface.co/mlx-community/fish-audio-s2-pro-8bit)) | Built-in voice, Dutch and English | Yes |
 | [`samples/supertonic3`](samples/supertonic3) | [Supertonic 3](https://huggingface.co/Supertone/supertonic-3), ONNX Runtime | Preset F1, Dutch and English | No |
+| [`samples/zonos3-mini`](samples/zonos3-mini) | [ZONOS3-Mini](https://huggingface.co/Zyphra/ZONOS3-Mini) (official ZeroGPU Space, **hosted**) | Clones the synthetic female Piper reference; three Dutch prompts available | Supported, buffered here |
+| [`samples/zonos3-small`](samples/zonos3-small) | [ZONOS3-Small](https://huggingface.co/Zyphra/ZONOS3-Small) (official ZeroGPU Space, **hosted**) | Clones the synthetic female Piper reference; Dutch short prompt available | Supported, buffered here |
 | [`samples/parkiet`](samples/parkiet) | [Parkiet](https://huggingface.co/pevers/parkiet) (Dutch Dia, MPS) | Clones the Dutch female reference | No, slow |
 | [`samples/chatterbox`](samples/chatterbox) | [Chatterbox Multilingual V3](https://huggingface.co/ResembleAI/chatterbox) (MPS) | Clones the female references | No, slow |
 | [`samples/kugelaudio`](samples/kugelaudio) | [KugelAudio-0-Open](https://huggingface.co/kugelaudio/kugelaudio-0-open) (PyTorch, CPU) | Voice encoded from the female references | No, slow |
@@ -357,6 +359,47 @@ voice similarity and adherence to the descriptions can vary.
 Whisper `small` transcriptions sometimes rendered "uw" as "je" and "Stationsstraat" as
 "Stationstraat"; the samples have not been independently auditioned.
 
+### ZONOS3-Mini and ZONOS3-Small (official hosted inference)
+
+Both checkpoints support Dutch and English. These are exceptions to the local Apple Silicon
+workflow: the WAVs were generated on 2026-12-26 through the official
+[Mini Space](https://huggingface.co/spaces/Zyphra/ZONOS3-Mini) and
+[Small Space](https://huggingface.co/spaces/Zyphra/ZONOS3-Small), using the existing synthetic
+female Piper references, seed 42, buffered mono 44.1 kHz PCM16 audio and standard server sampling
+defaults. Small is a 61B-total/3.9B-active MoE; no local performance claims are made here.
+
+Provenance: Mini's Space source revision was
+`f439833ec2f1af043ca39f51bb5ffab76fda718c` and its capabilities exposed the model revision
+`8843977b1f3340c2bd8d7082692809ad5189e33c` with the `keep2_plain` decoder.
+Small's Space source revision was `95a0e3276910417e041819ab2b31307bc9fd7066`; its application loads the
+NVFP4 expert checkpoint (the Hub model's observed revision was
+`39209811e793187767dc8cd633aee2314c5b44ae`, but the exact served weights hash was not exposed).
+Both Space source and served model may change. The Mini raw-number and spelled-out Dutch long
+WAVs are byte-identical because its default language-aware text normalization is enabled.
+A local faster-whisper base (Dutch, INT8 CPU) spot check recognized the address as
+"stationstraat 24" and the full appointment text in both Mini long clips. It heard
+"Goedenmorgen, u afspraak is morgen om half 10" in Mini short and "Goedenmorgen, uw afspraak
+is morgen om half 10" in Small short. The long clips included an extra "u" in the ASR
+transcript. These are ASR observations, not independent human listening judgments. All WAVs
+were checked for non-empty PCM and no full-scale clipping.
+
+The anonymous ZeroGPU quota was exhausted after three Dutch Mini samples and one Dutch Small
+sample. No English clips or missing Small clips are claimed or linked. To complete or reproduce
+the samples, run the following; existing files are skipped unless `--overwrite` is set.
+An optional `HF_TOKEN` environment variable provides standard Hugging Face authentication;
+consult your own [ZeroGPU quota](https://huggingface.co/docs/hub/spaces-zerogpu) before running.
+The synthetic reference WAVs and the canonical prompts are sent to the public official Space.
+
+```sh
+python3 scripts/zonos3_tts.py --model mini
+python3 scripts/zonos3_tts.py --model small
+python3 scripts/build_pages.py
+```
+
+For local inference instead, see the [Mini upstream MLX/GGML runtime](https://github.com/Zyphra/ZONOS3-Mini)
+and the [Small upstream runtime](https://github.com/Zyphra/ZONOS3-Small). No local inference
+was tested for either of these samples.
+
 ### Parkiet (MPS)
 
 Needs `torch` and `transformers==4.57.6` (`DiaForConditionalGeneration`). The weights and the
@@ -458,6 +501,7 @@ reference voice you recorded yourself with consent.
 | Chatterbox | MIT | MIT | Carries an inaudible Perth watermark |
 | KugelAudio | MIT | MIT | Card prohibits deepfakes and impersonation without consent; inaudible AudioSeal watermark |
 | LFM3-Audio-2B | MLX-VLM `0.7.11` | [LFM Open License v1.0](https://huggingface.co/LiquidAI/LFM3-Audio-2B-MLX-4bit/blob/221ddc778422af5354d689b450f1a5e21d2b5616/LICENSE) | Commercial use is limited to entities below USD 10 million in annual revenue; see the full license |
+| ZONOS3-Mini / Small | Zyphra official Hugging Face Spaces | Apache-2.0 | Synthetic female Piper references; MLS attribution applies to Dutch clones |
 | Fish Audio Drama 3 | mlx-audio MIT | Fish Audio Community License v1.0 | "Built with Fish Audio"; no imitating an identifiable person without consent; outputs may not train speech or foundation models; commercial use only below USD 500k revenue; hosted services need a separate licence |
 | VibeVoice | MIT | MIT metadata, but the card limits use to research | Samples are a research reference only; not CC BY |
 

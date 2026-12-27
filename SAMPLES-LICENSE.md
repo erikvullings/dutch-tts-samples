@@ -17,12 +17,15 @@ Do not present these files as recordings of a real person.
 | `piper-female-en-*`, `references/piper-female-en-reference.wav`, `kugelaudio-en-*`, `fish-drama3-en-*` | Piper `en_US-ljspeech-medium` (LJ Speech) | Public domain |
 | `piper-female-nl-*`, `piper/nl_NL-mls-medium-speakers/*`, `references/piper-female-nl-reference.wav`, and every sample cloned from that reference (`pocket-female-nl-*`, `omnivoice-nl-*`, `parkiet-*`, `chatterbox-nl-*`, `kugelaudio-nl-*`, `fish-drama3-nl-*`) | Piper `nl_NL-mls-medium`, trained on Multilingual LibriSpeech | **Attribution required:** "Multilingual LibriSpeech (MLS)", V. Pratap et al., 2020, [OpenSLR 94](https://www.openslr.org/94/), CC BY 4.0; source recordings from [LibriVox](https://librivox.org/) |
 | `pocket-audio8-air-nl-*`, `pocket-voxcpm2-nl-*` | Synthetic `nl-short` samples from Audio8 Realistic Air and VoxCPM2, generated without a reference recording | Both generating models are Apache-2.0; Pocket TTS output terms below also apply |
+| `pocket-preset-daan-nl-*` | Kyutai's precomputed Dutch Daan embedding; its [runtime identifies a CML-TTS recording](https://github.com/kyutai-labs/pocket-tts/blob/796abfa0037a4172e9334566b3cfbf6df8eec240/pocket_tts/utils/utils.py) as the source | [CML-TTS](https://openslr.org/146/), F. S. Oliveira et al., CC BY 4.0; speaker and output rights require separate consideration |
+| `pocket-preset-alba-nl-*` | Kyutai's precomputed Alba embedding, from Alba MacKenna's English-language `casual` recording | [Alba MacKenna / Kyutai TTS voices](https://huggingface.co/kyutai/tts-voices#alba-mackenna), CC BY 4.0; speaker and output rights require separate consideration |
 
 ## Output terms of the generating models
 
 - **Pocket TTS** ([kyutai/pocket-tts](https://huggingface.co/kyutai/pocket-tts), CC BY 4.0):
   its terms prohibit cloning a voice without consent and presenting generated audio as a
-  genuine recording.
+  genuine recording. The [public non-cloning Dutch checkpoint and preset embeddings](https://huggingface.co/kyutai/pocket-tts-without-voice-cloning)
+  are also marked CC BY 4.0; the model card does not specify separate generated-audio terms.
 - **KittenTTS 2** ([KittenML/kitten-tts-2](https://huggingface.co/KittenML/kitten-tts-2),
   Stellon Labs Community License): Powered by KittenML. Outputs may not be used to train or
   improve other models.

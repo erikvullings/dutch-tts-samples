@@ -22,7 +22,9 @@ COLLECTIONS = {
     "samples/pocket": ("Pocket TTS", "pocket",
         "Kyutai Pocket TTS via pockettts.cpp (Q8 GGUF, Metal). `pocket-*` clones the Ronnie/Kristin "
         "references, `pocket-female-*` the female references. `pocket-audio8-air-*` and "
-        "`pocket-voxcpm2-*` use synthetic Dutch samples from those engines as references. Streams."),
+        "`pocket-voxcpm2-*` use synthetic Dutch samples from those engines as references. "
+        "`pocket-preset-daan` and `pocket-preset-alba` use the official Dutch non-cloning model "
+        "on CPU and precomputed embeddings; Alba is English-origin. Streams."),
     "samples/piper": ("Piper", "piper",
         "Piper with espeak-ng. `piper-*`: nl_NL Ronnie (male), en_US Kristin (female). "
         "`piper-female-*`: nl_NL-mls-medium speaker 12500 (id 10), en_US LJ Speech."),
@@ -165,7 +167,7 @@ h2 a {{ text-decoration: none; color: #bbb; font-size: .8em; }}
 </head>
 <body>
 <h1>Dutch TTS samples</h1>
-<p class="note"><strong>All audio is AI-generated.</strong> No real person's voice was cloned. These are listening
+<p class="note"><strong>All audio is AI-generated.</strong> Some presets are derived from recordings of real speakers. These are listening
 samples, not benchmarks. Licences, attribution and setup: see the <a href="{REPO}">repository README</a>.
 VibeVoice samples are a research reference only; Phonon samples are a non-commercial comparison.</p>
 <h2>Prompts</h2>

@@ -53,6 +53,7 @@ Every engine uses the same prompts (`scripts/common.py`):
 | [`samples/voxcpm2`](samples/voxcpm2) | [VoxCPM2](https://huggingface.co/openbmb/VoxCPM2) (community [4-bit MLX](https://huggingface.co/mlx-community/VoxCPM2-4bit)) | Original female design plus five additional Dutch voice designs | Yes |
 | [`samples/fish-s2-pro`](samples/fish-s2-pro) | [Fish Audio S2 Pro](https://huggingface.co/fishaudio/s2-pro) (community [8-bit MLX](https://huggingface.co/mlx-community/fish-audio-s2-pro-8bit)) | Built-in voice, Dutch and English | Yes |
 | [`samples/supertonic3`](samples/supertonic3) | [Supertonic 3](https://huggingface.co/Supertone/supertonic-3), ONNX Runtime | Preset F1, Dutch and English | No |
+| [`samples/orin`](samples/orin) | [Orin TTS](https://huggingface.co/iForge-Technologies/Orin-TTS), ONNX Runtime — **licensing requires clarification** | All ten multilingual presets, Dutch and English | No |
 | [`samples/zonos3-mini`](samples/zonos3-mini) | [ZONOS3-Mini](https://huggingface.co/Zyphra/ZONOS3-Mini) (official ZeroGPU Space, **hosted**) | Clones the synthetic female Piper reference; three Dutch prompts available | Supported, buffered here |
 | [`samples/zonos3-small`](samples/zonos3-small) | [ZONOS3-Small](https://huggingface.co/Zyphra/ZONOS3-Small) (official ZeroGPU Space, **hosted**) | Clones the synthetic female Piper reference; Dutch short prompt available | Supported, buffered here |
 | [`samples/parkiet`](samples/parkiet) | [Parkiet](https://huggingface.co/pevers/parkiet) (Dutch Dia, MPS) | Clones the Dutch female reference | No, slow |
@@ -146,6 +147,34 @@ WHISPER_MODEL=~/models/whisper/ggml-large-v3-turbo-q8_0.bin scripts/transcribe.s
 
 After adding or renaming samples, run `python3 scripts/build_pages.py` to regenerate
 `index.html` (the player page) and the folder READMEs.
+
+### Orin TTS
+
+The ten presets are multilingual; they are not documented as Dutch-native speakers. The model
+card warns that Elena has a bright high-frequency profile. Ryan's three Dutch outputs exceed
+full-scale amplitude and may clip during playback; the original floating-point output is preserved.
+Parakeet `parakeet-tdt-0.6b-v3` transcribed all ten Dutch short clips exactly after case and
+punctuation normalization. It rendered `Stationsstraat` inconsistently in the long Dutch clips
+and sometimes repeated or altered `Station Street` in English; those are ASR observations, not
+confirmed pronunciation errors. The Orin clips have not been independently auditioned.
+The [model card](https://huggingface.co/iForge-Technologies/Orin-TTS) and
+[NOTICE](https://huggingface.co/iForge-Technologies/Orin-TTS/blob/e8c4a0e396212d2c1cee934d1ecb5deab8c47235/NOTICE.txt)
+give conflicting licence information; see [SAMPLES-LICENSE.md](SAMPLES-LICENSE.md).
+
+```sh
+uv venv --python 3.12 .venv-orin
+uv pip install --python .venv-orin/bin/python numpy==1.26.4 scipy==1.17.1 \
+  soundfile==0.14.0 onnxruntime==1.32.0
+hf download iForge-Technologies/Orin-TTS \
+  --revision e8c4a0e396212d2c1cee934d1ecb5deab8c47235 --local-dir models/orin-tts \
+  --include 'onnx/*' --include 'voice_styles/*' --include 'configs/*' \
+  --include 'orin_tts/*'
+. .venv-orin/bin/activate
+python scripts/orin_tts.py
+```
+
+The script writes directly to `samples/orin/` using CPU, 8 inference steps, speed 1.0,
+and seed 42. Use `--voice aria --prompts nl-short en-short` to generate a subset.
 
 ### Piper
 

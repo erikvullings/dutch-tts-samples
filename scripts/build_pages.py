@@ -51,6 +51,12 @@ COLLECTIONS = {
         "Fish Audio S2 Pro using the MLX 8-bit conversion. Research/non-commercial use only. Built with Fish Audio."),
     "samples/supertonic3": ("Supertonic 3", "supertonic3",
         "Supertone Supertonic 3 (ONNX Runtime), using preset voice F1 for Dutch and English."),
+    "samples/orin": ("Orin TTS (ONNX)", "orin",
+        "iForge Technologies Orin TTS, using all ten multilingual presets for Dutch and English. "
+        "Orin is derived from Supertonic 3; its upstream licensing notices conflict. "
+        "**Not covered by the repository's CC BY grant.** Ryan's Dutch samples exceed full-scale "
+        "amplitude and may clip during playback. Elena has an unusually bright high-frequency profile "
+        "according to the model card. These samples have not been independently auditioned."),
     "samples/zonos3-mini": ("ZONOS3-Mini (hosted)", "zonos3-mini",
         "Zyphra ZONOS3-Mini via the official Hugging Face ZeroGPU Space (keep2_plain decoder, seed 42). "
         "Clones the synthetic female Piper reference. Mini normalizes text automatically: the two Dutch long WAVs "
@@ -178,7 +184,8 @@ h2 a {{ text-decoration: none; color: #bbb; font-size: .8em; }}
 <h1>Dutch TTS samples</h1>
 <p class="note"><strong>All audio is AI-generated.</strong> Some presets are derived from recordings of real speakers. These are listening
 samples, not benchmarks. The ZONOS3 samples use official hosted inference; other samples were generated locally. Licences, attribution and setup: see the <a href="{REPO}">repository README</a>.
-VibeVoice samples are a research reference only; Phonon samples are a non-commercial comparison.</p>
+VibeVoice samples are a research reference only; Phonon samples are a non-commercial comparison.
+Orin samples are excluded from the repository's CC BY grant pending clarification of upstream terms.</p>
 <h2>Prompts</h2>
 <table>{prompts}</table>
 <h2>Collections</h2>
@@ -203,6 +210,9 @@ def build_readme(folder, title, anchor, desc):
     license_note = ("All audio is AI-generated. Phonon samples are a non-commercial comparison, "
                     "not covered by the repository's CC BY grant. See [SAMPLES-LICENSE.md]"
                     if folder == "samples/phonon" else
+                    "All audio is AI-generated. Orin samples are not covered by the repository's "
+                    "CC BY grant; upstream terms require clarification. See [SAMPLES-LICENSE.md]"
+                    if folder == "samples/orin" else
                     "All audio is AI-generated. See [SAMPLES-LICENSE.md]")
     lines += ["", license_note
               + f"({'../' * len(Path(folder).parts)}SAMPLES-LICENSE.md) for licence and attribution.", ""]

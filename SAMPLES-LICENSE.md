@@ -1,7 +1,7 @@
 # Audio licence and attribution
 
-The audio in `samples/` and `references/` is **AI-generated**. Except for `samples/vibevoice/`
-and `samples/phonon/` (see below), it is released under the
+The audio in `samples/` and `references/` is **AI-generated**. Except for `samples/vibevoice/`,
+`samples/phonon/`, and `samples/orin/` (see below), it is released under the
 [Creative Commons Attribution 4.0 International licence (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/),
 to the extent the generating models allow, and subject to the output terms below.
 Attribute it as: "Dutch TTS samples, Erik Vullings (github.com/erikvullings/dutch-tts-samples), CC BY 4.0",
@@ -105,3 +105,23 @@ change the licence of the model used to generate the audio.
 The model card does not specify separate terms for generated audio. These samples are
 excluded from this repository's CC BY grant and shared for non-commercial comparison only;
 do not assume commercial reuse is permitted.
+
+## Excluded from the CC BY grant: Orin TTS
+
+The files in `samples/orin/` were generated with
+[iForge Technologies Orin TTS v1.0.0](https://huggingface.co/iForge-Technologies/Orin-TTS)
+at revision `e8c4a0e396212d2c1cee934d1ecb5deab8c47235`, using its ten bundled voice styles.
+The model card describes Apache-2.0 as the intended licence for independently owned components,
+subject to third-party rights. Its
+[NOTICE](https://huggingface.co/iForge-Technologies/Orin-TTS/blob/e8c4a0e396212d2c1cee934d1ecb5deab8c47235/NOTICE.txt),
+however, identifies the weights and voice styles as a fine-tune of Supertone Supertonic 3 under
+[BigScience OpenRAIL-M](https://huggingface.co/Supertone/supertonic-3/blob/main/LICENSE) and
+states that the training data included a noncommercial-licensed Expresso subset. It refers to
+a model `LICENSE` file that is absent from that revision. Runtime code is separately covered by
+[Apache-2.0](https://huggingface.co/iForge-Technologies/Orin-TTS/blob/e8c4a0e396212d2c1cee934d1ecb5deab8c47235/LICENSE-CODE).
+
+The repository owner confirmed permission to publish these samples. That confirmation does not
+establish a general CC BY or commercial-reuse licence for third parties; the conflicting upstream
+terms and any effect of the training-data licence on outputs remain unresolved. These files are
+excluded from this repository's CC BY grant. Do not assume broader redistribution or commercial
+rights without checking applicable permissions. All samples are labelled as AI-generated.
